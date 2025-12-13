@@ -1,0 +1,19 @@
+{
+   "tasks": [
+        {
+            "id":1,
+            "checked":false,
+            "text":"Learn Java"
+        },
+        {
+            "id":2,
+            "checked":false,
+            "text":"Learn JavaScript"
+        },
+        {
+            "id":3,
+            "checked":false,
+            "text":"Learn Python"
+        }
+    ]
+}

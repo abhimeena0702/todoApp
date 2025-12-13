@@ -1,0 +1,239 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  width: 100%;
+  height: 100%;
+  background-color: #343a40;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.todo {
+  background-color: white;
+  width: min(400px, 80%);
+  height: 500px;
+  border-radius: 0.5rem;
+  padding: 3rem 2rem;
+  position: relative;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.heading > h1 {
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.heading > .icon {
+  width: 2rem;
+}
+
+form.addItemsForm {
+  position: relative;
+  width: 100%;
+  margin: 1rem 0rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+
+}
+
+form.addItemsForm input {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  background-color: rgb(207, 207, 207);
+  border-radius: 2rem;
+  padding-left: 1rem;
+}
+
+form.addItemsForm button {
+  display: block;
+  height: 3rem;
+  background-color: rgba(255, 68, 0);
+  border-radius: 2rem;
+  align-self: flex-start;
+  width: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: white;
+}
+
+button img {
+  width: 0.75rem;
+  height: auto;
+}
+
+.work {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.check__box__notChecked {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid rgb(193, 191, 191);
+  border-radius: 50%;
+}
+
+.check__notChecked {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+}
+
+.check__box__checked {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 2px solid rgb(193, 191, 191);
+  background-color: orangered;
+  border-radius: 50%;
+}
+
+.check__checked {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work > p {
+  padding: 0 1rem;
+  font-size: 1.2rem;
+  flex: 1;
+  text-align: center;
+}
+
+.bin {
+  width: 1rem;
+  height: 1rem;
+}
+.logout-btn {
+  display: inline-block;
+  height: 3rem;
+  background-color: rgba(255, 68, 0);
+  border-radius: 2rem;
+  width: 6rem;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transform: translateY(120%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: white;
+}
+/* login form  */
+.error {
+  color: red;
+  font-size: 1rem;
+  padding-bottom: 10px;
+  text-align: start;
+  padding-left: 1rem;
+}
+
+.signUpInForm {
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.742);
+  color: black;
+  width: min(400px, 80%);
+  height: 500px;
+  border-radius: 0.5rem;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: space-evenly;
+}
+.signUpInForm h2 {
+  font-size: 1.25rem;
+}
+.signUpInForm form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.signUpInForm input {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  background-color: rgb(207, 207, 207);
+  border-radius: 2rem;
+  padding-left: 1rem;
+}
+.signUpInForm button {
+  display: block;
+  height: 3rem;
+  background-color: rgba(255, 68, 0);
+  border-radius: 2rem;
+  width: 6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: white;
+}
+.signUpInForm a {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  cursor: pointer;
+}
+@media (max-width: 430px) {
+  .heading > h1 {
+    font-size: 1.75rem;
+  }
+
+  .heading > .icon {
+    width: 1.5rem;
+  }
+
+  form {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  input {
+    height: 1rem;
+    font-size: 1rem;
+  }
+
+  button {
+    position: relative;
+    font-size: 0.8rem;
+  }
+
+
+  .work > p {
+    font-size: 1rem;
+  }
+
+}
+
+
+

@@ -1,0 +1,60 @@
+import React, { useContext, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {axiosInstance} from "../utils/axiosInstance"
+import { API_PATHS } from "../utils/apiPath";
+import { UserContext } from "../context/UserContext";
+const RegisterForm = (props) => {
+  const [username,setUsername] =useState("");
+  const [password,setPassword] =useState("");
+  const [error,setError]= useState(null);
+  const {updateUser} = useContext(UserContext);
+  const navigate = useNavigate();
+  const handleSignUp = async ()=>{
+    if(!username){
+      setError("Please enter the username");
+      return;
+    }
+    if(!password){
+      setError("Please enter the password")
+      return;
+    }
+    setError("");
+    try {
+      const response = await axiosInstance.post(API_PATHS.AUTH.SIGNUP,{
+        username,
+        password
+      })
+      const {token,user} = response.data
+      if(token){
+        localStorage.setItem("token");
+        updateUser(user);
+        navigate("/home");
+      }
+    } catch (error) {
+      if(error.response || error.response.data.message){
+        setError(error.response.data.message);
+        console.error("Backend server error : ",error);
+      }
+      else{
+        setError("Something went wrong. Please try again")
+        console.error("Something went wrong. Please try again :",error);
+      }
+    }
+  }
+  return (
+      <div className="signUpInForm">
+        <h2>Create Account</h2>
+        <form action={handleSignUp}>
+          <input type="text" placeholder="Username" name="username" onChange={({target})=>setUsername(target.value)}/>
+          <input type="password" placeholder="Password" name="password" onChange={({target})=>setPassword(target.value)}/>
+          {error && <p className="error">{error}</p>}
+          <button>Register</button>
+        </form>
+        <small>
+          already have account <Link to={"/login"}>sign in</Link>
+        </small>
+      </div>
+  );
+};
+
+export default RegisterForm;
