@@ -1,4 +1,4 @@
-export const BASE_URL = "http://localhost:8080"
+export const BASE_URL = "https://todoapp-oxnq.onrender.com"
 
 export const API_PATHS = {
     AUTH : {

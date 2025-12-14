@@ -26,7 +26,7 @@ const RegisterForm = (props) => {
       })
       const {token,user} = response.data
       if(token){
-        localStorage.setItem("token");
+        localStorage.setItem("token",token);
         updateUser(user);
         navigate("/home");
       }
